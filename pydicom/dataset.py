@@ -1461,10 +1461,6 @@ class FileDataset(Dataset):
             self.filename = filename_or_obj
             self.fileobj_type = open
         elif isinstance(filename_or_obj, io.BufferedReader):
-            self.filename = filename_or_obj.name
-            # This is the appropriate constructor for io.BufferedReader
-            self.fileobj_type = open
-        else:
             self.fileobj_type = filename_or_obj.__class__  # use __class__ python <2.7?; http://docs.python.org/reference/datamodel.html
             if getattr(filename_or_obj, "name", False):
                 self.filename = filename_or_obj.name
@@ -1472,6 +1468,10 @@ class FileDataset(Dataset):
                 self.filename = filename_or_obj.filename
             else:
                 self.filename = None  # e.g. came from BytesIO or something file-like
+        else:
+            self.filename = filename_or_obj.name
+            # This is the appropriate constructor for io.BufferedReader
+            self.fileobj_type = open
         self.timestamp = None
         if stat_available and self.filename and os.path.exists(self.filename):
             statinfo = os.stat(self.filename)
