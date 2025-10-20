@@ -399,15 +399,15 @@ def write_data_element(fp, data_element, encoding=default_encoding):
     location = fp.tell()
     fp.seek(length_location)
     if not fp.is_implicit_VR and VR not in extra_length_VRs:
-        fp.write_US(location - length_location - 2)  # 2 is length of US
+        fp.write_US(location - 2)  # 2 is length of US
     else:
         # write the proper length of the data_element back in the length slot, unless is SQ with undefined length.
         if not is_undefined_length:
-            fp.write_UL(location - length_location - 4)  # 4 is length of UL
+            fp.write_UL(location - 4)  # 4 is length of UL
     fp.seek(location)  # ready for next data_element
     if is_undefined_length:
         fp.write_tag(SequenceDelimiterTag)
-        fp.write_UL(0)  # 4-byte 'length' of delimiter data item
+        fp.write_UL(0)
 
 
 def write_dataset(fp, dataset, parent_encoding=default_encoding):
